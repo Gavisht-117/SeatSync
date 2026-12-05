@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('Back office')}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('office')}"></header>
+
+<main class="page ledger">
+    <div class="ledger-head">
+        <h1 class="display">Back office</h1>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="link-btn">Sign out</button>
+        </form>
+    </div>
+    <p class="ledger-note">Live state of the reservation engine. This page refreshes itself every five seconds.</p>
+
+    <dl class="figures">
+        <div><dt>Seats on hold</dt><dd th:classappend="${#lists.size(activeHolds) > 0} ? 'hot'" th:text="${#lists.size(activeHolds)}">0</dd></div>
+        <div><dt>Holds expired &amp; freed</dt><dd th:text="${expiredReleased}">0</dd></div>
+        <div><dt>Live seat-map viewers</dt><dd th:text="${liveListeners}">0</dd></div>
+        <div><dt>Deltas pushed</dt><dd th:text="${deltasPublished}">0</dd></div>
+        <div><dt>Automatic refunds</dt><dd th:classappend="${refundsIssued > 0} ? 'hot'" th:text="${refundsIssued}">0</dd></div>
+        <div><dt>Hold lifetime</dt><dd th:text="${holdTtl} + 's'">600s</dd></div>
+    </dl>
+
+    <section>
+        <h2>Inventory</h2>
+        <div class="table-wrap">
+            <table class="rules">
+                <thead>
+                <tr><th>Show</th><th>City</th><th class="num">Total</th><th class="num">Free</th>
+                    <th class="num">On hold</th><th class="num">Sold</th><th class="num">Full</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="e : ${lineup}">
+                    <td th:text="${e.name()}">Show</td>
+                    <td th:text="${e.city()}">City</td>
+                    <td class="num" th:text="${e.total()}">0</td>
+                    <td class="num" th:text="${e.available()}">0</td>
+                    <td class="num" th:text="${e.held()}">0</td>
+                    <td class="num" th:text="${e.booked()}">0</td>
+                    <td class="num" th:text="${e.soldPercent()} + '%'">0%</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Lock table</h2>
+        <p class="empty" th:if="${#lists.isEmpty(activeHolds)}">No seat is held right now.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(activeHolds)}">
+            <table class="rules">
+                <thead>
+                <tr><th>Seat id</th><th>Event</th><th>Session</th><th>Taken at</th><th class="num">Expires in</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="h : ${activeHolds}">
+                    <td th:text="${h.seatId()}">0</td>
+                    <td th:text="${h.eventId()}">0</td>
+                    <td th:text="${h.holderId()}">H-X</td>
+                    <td th:text="${#temporals.format(h.acquiredAt(), 'HH:mm:ss')}">time</td>
+                    <td class="num" th:text="${h.secondsRemaining(now)} + 's'">0s</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <h2>Recent bookings</h2>
+        <p class="empty" th:if="${#lists.isEmpty(bookings)}">No bookings yet.</p>
+        <div class="table-wrap" th:unless="${#lists.isEmpty(bookings)}">
+            <table class="rules">
+                <thead>
+                <tr><th>Ref</th><th>Show</th><th>Customer</th><th>Seats</th><th class="num">Total</th><th>Booked</th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="b : ${bookings}">
+                    <td><a th:href="@{/bookings/{r}(r=${b.bookingRef()})}" th:text="${b.bookingRef()}">REF</a></td>
+                    <td th:text="${b.eventName()}">Show</td>
+                    <td th:text="${b.customerName()}">Name</td>
+                    <td th:text="${#strings.listJoin(b.tickets().![seatLabel()], ' ')}">A1</td>
+                    <td class="num" th:text="'₹' + ${#numbers.formatInteger(b.total(), 1, 'COMMA')}">₹0</td>
+                    <td th:text="${#temporals.format(b.bookedAt(), 'd MMM, HH:mm:ss')}">time</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+</body>
+</html>

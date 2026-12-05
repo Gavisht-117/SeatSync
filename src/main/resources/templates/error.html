@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--/* Spring Boot renders this view for any error that reaches /error (unknown URLs, 500s). */-->
+<head th:replace="~{fragments/chrome :: head('Error')}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('none')}"></header>
+
+<main class="page error-wrap">
+    <div class="error-stamp" th:text="${status == 404} ? 'No such page' : 'Out of order'">Error</div>
+    <p th:if="${status == 404}">There is nothing at this address. The show you are looking for may have moved.</p>
+    <p th:unless="${status == 404}">Something went wrong at our end. Please try again in a moment.</p>
+    <p class="error-code" th:text="${status} + ' · ' + ${error}">500 · Error</p>
+    <p><a class="btn" th:href="@{/}">Back to the line-up</a></p>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('Staff sign-in')}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('office')}"></header>
+
+<main class="page page-narrow login">
+    <h1 class="display">Staff only</h1>
+    <p>The back office shows customer names and the live lock table, so it needs a staff account.</p>
+
+    <p class="alert" th:if="${param.error}" role="alert">That username and password do not match.</p>
+    <p class="alert alert-ok" th:if="${param.logout}">Signed out.</p>
+
+    <form th:action="@{/login}" method="post">
+        <label class="field"><span>Username</span>
+            <input name="username" autocomplete="username" required autofocus></label>
+        <label class="field"><span>Password</span>
+            <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit" class="btn btn-block">Sign in</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+</body>
+</html>

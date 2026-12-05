@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('Tickets ' + ${booking.bookingRef()})}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('tickets')}"></header>
+
+<main class="page">
+    <a class="back" th:href="@{/}">&larr; All shows</a>
+
+    <header class="confirm-head">
+        <div>
+            <p class="kicker">Booking confirmed · keep this reference</p>
+            <h1 class="display" th:text="${booking.bookingRef()}">SSABC123</h1>
+            <p>
+                <span th:text="${#lists.size(booking.tickets())} + (${#lists.size(booking.tickets()) == 1} ? ' ticket' : ' tickets')">3 tickets</span>
+                for <span th:text="${booking.eventName()}">Event</span>, booked for
+                <span th:text="${booking.customerName()}">Name</span>
+                (<span th:text="${booking.maskedEmail()}">e•••@example.com</span>).
+            </p>
+            <p class="mono-line">
+                Paid <span th:text="'₹' + ${#numbers.formatInteger(booking.total(), 1, 'COMMA')}">₹0</span>
+                · card ending <span th:text="${booking.cardLast4()}">0000</span>
+                · <span th:text="${booking.transactionRef()}">TXN</span>
+                · <span th:text="${#temporals.format(booking.bookedAt(), 'd MMM yyyy, h:mm:ss a')}">time</span>
+            </p>
+        </div>
+        <button type="button" class="btn no-print" id="print">Print tickets</button>
+    </header>
+
+    <div class="tickets">
+        <article class="ticket" th:each="t : ${booking.tickets()}"
+                 th:attr="aria-label='Ticket for row ' + ${t.rowLabel()} + ' seat ' + ${t.seatNumber()}">
+            <div class="ticket-main">
+                <p class="t-kicker">Admit one · SeatSync box office</p>
+                <h2 class="t-title display" th:text="${booking.eventName()}">Event</h2>
+                <p class="t-where" th:text="${booking.venue()} + ', ' + ${booking.city()}">Venue</p>
+                <dl class="t-grid">
+                    <div><dt>Date</dt><dd th:text="${#temporals.format(booking.eventStartsAt(), 'EEE d MMM yyyy')}">date</dd></div>
+                    <div><dt>Doors</dt><dd th:text="${#temporals.format(booking.eventStartsAt(), 'h:mm a')}">time</dd></div>
+                    <div><dt>Tier</dt><dd th:text="${t.category()}">VIP</dd></div>
+                    <div><dt>Row</dt><dd class="big" th:text="${t.rowLabel()}">A</dd></div>
+                    <div><dt>Seat</dt><dd class="big" th:text="${#numbers.formatInteger(t.seatNumber(), 2)}">01</dd></div>
+                    <div><dt>Price</dt><dd th:text="'₹' + ${#numbers.formatInteger(t.price(), 1, 'COMMA')}">₹0</dd></div>
+                </dl>
+                <svg class="barcode" role="img" preserveAspectRatio="none" shape-rendering="crispEdges"
+                     xmlns="http://www.w3.org/2000/svg"
+                     th:attr="viewBox='0 0 ' + ${t.barcode().width()} + ' 1',aria-label='Code 39 barcode for ' + ${t.ticketCode()}">
+                    <path th:attr="d=${t.barcode().path()}"/>
+                </svg>
+                <p class="t-code" th:text="${t.ticketCode()}">TKT-XXXX</p>
+            </div>
+            <div class="ticket-stub">
+                <dl class="stub-pair">
+                    <dt>Row</dt><dd th:text="${t.rowLabel()}">A</dd>
+                    <dt>Seat</dt><dd th:text="${#numbers.formatInteger(t.seatNumber(), 2)}">01</dd>
+                </dl>
+                <span class="stub-ref" th:text="${booking.bookingRef()}">REF</span>
+            </div>
+            <span class="stamp" aria-hidden="true">Paid</span>
+        </article>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+<script th:src="@{/js/booking.js}"></script>
+</body>
+</html>

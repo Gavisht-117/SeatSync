@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!--/* Shared page chrome: <head>, masthead with the live ticker, and footer. */-->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · SeatSync Box Office'">SeatSync Box Office</title>
+    <meta th:if="${_csrf != null}" name="_csrf" th:content="${_csrf.token}">
+    <meta th:if="${_csrf != null}" name="_csrf_header" th:content="${_csrf.headerName}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header th:fragment="masthead(active)" class="mast">
+    <div class="ticker" th:if="${lineup != null and !#lists.isEmpty(lineup)}">
+        <span class="ticker-label">On sale</span>
+        <div class="ticker-window">
+            <!--/* The track holds the line-up twice so the scroll can loop without a seam.
+                   Screen readers get the first copy only. */-->
+            <div class="ticker-track">
+                <th:block th:each="copy : ${ {1, 2} }">
+                    <span class="ticker-item" th:each="e : ${lineup}"
+                          th:attr="aria-hidden=${copy == 2} ? 'true' : null">
+                        <b th:text="${e.name()}">Event</b>
+                        &nbsp;<span th:text="${e.available()} + ' left'">0 left</span>
+                        <em th:if="${e.held() > 0}" th:text="' · ' + ${e.held()} + ' on hold right now'"></em>
+                        <span th:if="${e.available() == 0}"> · sold out</span>
+                    </span>
+                </th:block>
+            </div>
+        </div>
+    </div>
+    <div class="mast-inner">
+        <a class="logo" th:href="@{/}">Seat<span>Sync</span></a>
+        <div class="mast-meta">Box office · Mumbai · Delhi · Bengaluru · Seats held 10 min</div>
+        <nav class="mast-nav" aria-label="Main">
+            <a th:href="@{/}" th:attr="aria-current=${active == 'lineup'} ? 'page' : null">Line-up</a>
+            <a th:href="@{/admin}" th:attr="aria-current=${active == 'office'} ? 'page' : null">Back office</a>
+        </nav>
+    </div>
+</header>
+
+<footer th:fragment="footer" class="foot">
+    <span>SeatSync · a UCS553 Enterprise Web Application project · demo line-up</span>
+    <span>Simulated payments only · no real card is ever charged</span>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('Not available')}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('none')}"></header>
+
+<main class="page error-wrap">
+    <div class="error-stamp" th:text="${status == 404} ? 'Not found' : 'Refused'">Not found</div>
+    <p th:text="${message}">Message</p>
+    <p class="error-code" th:text="${code}">CODE</p>
+    <p><a class="btn" th:href="@{/}">Back to the line-up</a></p>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+</body>
+</html>

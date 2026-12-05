@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head(${event.name})}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('show')}"></header>
+
+<main class="page" id="seat-page"
+      th:attr="data-event-id=${event.id},data-max-seats=${maxSeats},data-hold-minutes=${holdMinutes},data-front=${event.type.name() == 'FOOD'} ? 'KITCHEN' : 'STAGE'">
+    <a class="back" th:href="@{/}">&larr; All shows</a>
+
+    <header class="show-head">
+        <p class="kicker" th:text="${event.artist} + ' · session ' + ${holderId}">Artist · session</p>
+        <h1 class="display" th:text="${event.name}">Event</h1>
+        <p class="where" th:text="${event.venue} + ', ' + ${event.city} + ' — ' + ${#temporals.format(event.startsAt, 'EEE d MMM yyyy, h:mm a')}">Venue</p>
+    </header>
+
+    <div class="hall-layout">
+        <section aria-labelledby="hall-title">
+            <h2 id="hall-title" class="visually-hidden">Seat map</h2>
+            <div class="hall-bar">
+                <span><b id="c-available">–</b>free</span>
+                <span><b id="c-held">–</b>on hold</span>
+                <span><b id="c-booked">–</b>sold</span>
+                <span class="live" id="live">Live</span>
+            </div>
+
+            <div id="hall" class="hall-svg"></div>
+
+            <ul class="key">
+                <li><span class="swatch"></span>Free</li>
+                <li><span class="swatch mine"></span>Yours</li>
+                <li><span class="swatch held"></span>On hold</li>
+                <li><span class="swatch sold"></span>Sold</li>
+            </ul>
+            <p class="hint">
+                Click a seat to hold it, click again to let it go — up to
+                <span th:text="${maxSeats}">6</span> seats. Keyboard: Tab into the map, arrows
+                to move, Enter to hold. Other people's holds appear here as they happen.
+            </p>
+        </section>
+
+        <aside class="stub" aria-label="Your hold and payment">
+            <div class="stub-top">
+                <p class="label"><span>Your hold</span><span th:text="${holdMinutes} + ' min'">10 min</span></p>
+                <div class="clock display" id="clock" aria-live="off">--:--</div>
+                <p class="clock-note" id="clock-note">Nothing held yet.</p>
+                <ol class="cart" id="cart" aria-live="polite"></ol>
+                <div class="total"><span>Total</span><b id="total">₹0</b></div>
+                <button type="button" class="link-btn" id="release" disabled>Release everything</button>
+            </div>
+
+            <div class="perf" aria-hidden="true"></div>
+
+            <form class="stub-bottom" id="pay-form" novalidate>
+                <p class="label"><span>Pay</span><span>Simulated</span></p>
+                <div id="msg" role="status" aria-live="polite"></div>
+                <label class="field"><span>Name on booking</span>
+                    <input name="customerName" autocomplete="name" required maxlength="80"></label>
+                <label class="field"><span>Email</span>
+                    <input name="customerEmail" type="email" autocomplete="email" required maxlength="120"></label>
+                <div class="field-row">
+                    <label class="field"><span>Card number</span>
+                        <input name="cardNumber" inputmode="numeric" maxlength="16" autocomplete="off"
+                               value="4539578763621486" required></label>
+                    <label class="field"><span>CVV</span>
+                        <input name="cvv" inputmode="numeric" maxlength="3" autocomplete="off" value="123" required></label>
+                </div>
+                <button type="submit" class="btn btn-block" id="pay" disabled>Pay</button>
+                <details class="testcards">
+                    <summary>Test cards</summary>
+                    <dl>
+                        <dt>4539578763621486</dt><dd>charged</dd>
+                        <dt>4539111111110000</dt><dd>declined: no funds</dd>
+                        <dt>4539111111151111</dt><dd>declined: expired</dd>
+                        <dt>1234567812345678</dt><dd>fails Luhn check</dd>
+                    </dl>
+                </details>
+            </form>
+        </aside>
+    </div>
+
+    <div class="tip" id="tip" hidden></div>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+<script th:src="@{/js/seatmap.js}"></script>
+</body>
+</html>

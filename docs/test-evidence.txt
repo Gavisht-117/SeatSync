@@ -1,0 +1,84 @@
+SeatSync - Test and concurrency evidence
+Captured 25 November 2026 (suite re-run 29 November 2026 after adding the database scripts) on Windows 11, JDK 17.0.18 (Eclipse Temurin), Maven 3.9.9,
+against the seven-event demo line-up (72 to 704 seats per venue).
+
+================================================================================
+A. AUTOMATED TEST SUITE  (mvn clean verify)
+================================================================================
+
+[INFO] Tests run:  9, Failures: 0, Errors: 0, Skipped: 0 -- Code39Test
+[INFO] Tests run:  4, Failures: 0, Errors: 0, Skipped: 0 -- DatabaseScriptTest
+[INFO] Tests run:  3, Failures: 0, Errors: 0, Skipped: 0 -- DataSeederTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0 -- SeatLockManagerTest
+[INFO] Tests run:  4, Failures: 0, Errors: 0, Skipped: 0 -- BookingServiceTest
+[INFO] Tests run:  5, Failures: 0, Errors: 0, Skipped: 0 -- ReservationServiceTest
+[INFO] Tests run:  4, Failures: 0, Errors: 0, Skipped: 0 -- SeatMapBroadcasterTest
+[INFO] Tests run:  4, Failures: 0, Errors: 0, Skipped: 0 -- SimulatedPaymentGatewayTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0 -- SeatApiControllerTest
+[INFO] Tests run: 61, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.2.5:integration-test ---
+[INFO] Tests run:  7, Failures: 0, Errors: 0, Skipped: 0 -- ConcurrentBookingIT
+[INFO] Tests run:  7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Total: 68 tests, 0 failures. The stack traces printed during ReservationServiceTest are
+the deliberate failure paths (commit and refund failures) being logged; they are not failures.
+
+================================================================================
+B. LIVE RACE  (java docs/LoadTest.java, event 7 = the 704-seat stadium show)
+================================================================================
+
+All clients share one machine's IP address, so the per-IP rate limit was raised for these
+runs; real customers would arrive from many addresses.
+
+> java docs/LoadTest.java http://localhost:8080 7 200
+  BOOKED                           1
+  LOST_RACE (at hold)            199
+  Requests fired within    : 4.08 ms of each other
+  Whole race took          : 1478 ms
+  Bookings created         : 1 [SSM4UFY9]
+  Charged then refunded    : 0
+  Seat A1 final status     : BOOKED
+  RESULT: PASS - exactly one customer booked the seat, and nobody paid for a seat they lost.
+
+> java docs/LoadTest.java http://localhost:8080 7 50
+  BOOKED                           1
+  LOST_RACE (at hold)             49
+  Requests fired within    : 1.44 ms of each other
+  Whole race took          : 512 ms
+  Bookings created         : 1 [SSJ9LEDB]
+  Charged then refunded    : 0
+  RESULT: PASS
+
+Correction to an earlier claim
+------------------------------
+An earlier version of this evidence (PowerShell background jobs, "50 racing simultaneously")
+did not measure firing times. When it was re-run with timing added, the clients turned out to
+be spread over 21.6 seconds, and 40 of 50 arrived after the seat had already sold. The Java
+harness above replaced it; its spread figures are measured, not assumed.
+
+================================================================================
+C. SECURITY CONTROLS, OBSERVED ON THE RUNNING SERVER
+================================================================================
+
+POST /api/events/4/holds  without CSRF token  -> HTTP 403 CSRF_REJECTED
+POST /api/events/4/holds  with CSRF token     -> success=True holds=C11
+GET  /admin               anonymous           -> redirected to /login
+70 back-to-back requests from one IP          -> HTTP 200 x 53, HTTP 429 x 17
+
+================================================================================
+D. LIVE UPDATES (delta push, no refetch)
+================================================================================
+
+With the Ado seat map (event 2) open in the browser, a third customer held H20 through the API.
+before:  seat-map requests = 1   H20 = "free"                       on hold: 5
+after:   seat-map requests = 1   H20 = "on hold for someone else"   on hold: 6
+
+================================================================================
+E. BARCODES  (python docs/verify_barcode.py http://localhost:8080/bookings/SSYQVHWR)
+================================================================================
+
+PASS  expected TKT-ZU54XZZ4AU   decoded [('TKT-ZU54XZZ4AU', 'Code39')]
+PASS  expected TKT-54BEU74EUX   decoded [('TKT-54BEU74EUX', 'Code39')]
+PASS  expected TKT-WKZ8829YMU   decoded [('TKT-WKZ8829YMU', 'Code39')]
+3/3 barcodes decoded to the printed ticket code

@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class Diagram</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; padding: 16px; }
+  svg { display: block; }
+  text { font-family: "Segoe UI", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1140" height="820" viewBox="0 0 1140 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="openArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#475569" stroke-width="1.5"/>
+    </marker>
+    <marker id="triangle" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <path d="M 0 0 L 12 6 L 0 12 z" fill="#fff" stroke="#475569" stroke-width="1.4"/>
+    </marker>
+    <marker id="diamond" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="13" markerHeight="10" orient="auto">
+      <path d="M 0 5 L 7 0 L 14 5 L 7 10 z" fill="#fff" stroke="#475569" stroke-width="1.3"/>
+    </marker>
+  </defs>
+  <style>
+    .cls { fill: #fff; stroke: #475569; stroke-width: 1.6; }
+    .clsKey { fill: #fdf1ee; stroke: #b8331a; stroke-width: 2; }
+    .clsEnum { fill: #f0fdf4; stroke: #15803d; stroke-width: 1.6; }
+    .hdr { font-size: 13.5px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+    .stereo { font-size: 10px; fill: #64748b; text-anchor: middle; font-style: italic; }
+    .mem { font-size: 11px; fill: #334155; }
+    .sep { stroke: #94a3b8; stroke-width: 1.2; }
+    .rel { stroke: #475569; stroke-width: 1.5; fill: none; }
+    .mult { font-size: 10.5px; fill: #64748b; }
+    .relName { font-size: 10.5px; fill: #64748b; font-style: italic; }
+  </style>
+
+  <!-- Event -->
+  <rect class="cls" x="30" y="40" width="190" height="150"/>
+  <text class="stereo" x="125" y="58">&#171;entity&#187;</text>
+  <text class="hdr" x="125" y="75">Event</text>
+  <line class="sep" x1="30" y1="84" x2="220" y2="84"/>
+  <text class="mem" x="40" y="100">- id: Long</text>
+  <text class="mem" x="40" y="116">- name: String</text>
+  <text class="mem" x="40" y="132">- venue: String</text>
+  <text class="mem" x="40" y="148">- startsAt: LocalDateTime</text>
+  <line class="sep" x1="30" y1="158" x2="220" y2="158"/>
+  <text class="mem" x="40" y="174">+ getId(): Long</text>
+
+  <!-- Seat -->
+  <rect class="cls" x="30" y="250" width="200" height="200"/>
+  <text class="stereo" x="130" y="268">&#171;entity&#187;</text>
+  <text class="hdr" x="130" y="285">Seat</text>
+  <line class="sep" x1="30" y1="294" x2="230" y2="294"/>
+  <text class="mem" x="40" y="310">- id: Long</text>
+  <text class="mem" x="40" y="326">- rowLabel: String</text>
+  <text class="mem" x="40" y="342">- seatNumber: int</text>
+  <text class="mem" x="40" y="358">- category: SeatCategory</text>
+  <text class="mem" x="40" y="374">- price: BigDecimal</text>
+  <text class="mem" x="40" y="390">- status: SeatStatus</text>
+  <text class="mem" x="40" y="406">- version: long  @Version</text>
+  <line class="sep" x1="30" y1="416" x2="230" y2="416"/>
+  <text class="mem" x="40" y="432">+ markBooked(): void</text>
+  <text class="mem" x="40" y="446">+ getLabel(): String</text>
+
+  <!-- Booking -->
+  <rect class="cls" x="330" y="40" width="210" height="182"/>
+  <text class="stereo" x="435" y="58">&#171;entity&#187;</text>
+  <text class="hdr" x="435" y="75">Booking</text>
+  <line class="sep" x1="330" y1="84" x2="540" y2="84"/>
+  <text class="mem" x="340" y="100">- id: Long</text>
+  <text class="mem" x="340" y="116">- bookingRef: String</text>
+  <text class="mem" x="340" y="132">- customerName: String</text>
+  <text class="mem" x="340" y="148">- customerEmail: String</text>
+  <text class="mem" x="340" y="164">- totalAmount: BigDecimal</text>
+  <text class="mem" x="340" y="180">- status: BookingStatus</text>
+  <line class="sep" x1="330" y1="190" x2="540" y2="190"/>
+  <text class="mem" x="340" y="206">+ addTicket(Ticket): void</text>
+
+  <!-- Ticket -->
+  <rect class="cls" x="330" y="268" width="210" height="140"/>
+  <text class="stereo" x="435" y="286">&#171;entity&#187;</text>
+  <text class="hdr" x="435" y="303">Ticket</text>
+  <line class="sep" x1="330" y1="312" x2="540" y2="312"/>
+  <text class="mem" x="340" y="328">- id: Long</text>
+  <text class="mem" x="340" y="344">- ticketCode: String</text>
+  <text class="mem" x="340" y="360">- price: BigDecimal</text>
+  <text class="mem" x="340" y="376">&#8212; UNIQUE(seat_id)</text>
+  <line class="sep" x1="330" y1="386" x2="540" y2="386"/>
+  <text class="mem" x="340" y="402">+ getSeat(): Seat</text>
+
+  <!-- Payment -->
+  <rect class="cls" x="330" y="450" width="210" height="140"/>
+  <text class="stereo" x="435" y="468">&#171;entity&#187;</text>
+  <text class="hdr" x="435" y="485">Payment</text>
+  <line class="sep" x1="330" y1="494" x2="540" y2="494"/>
+  <text class="mem" x="340" y="510">- amount: BigDecimal</text>
+  <text class="mem" x="340" y="526">- status: PaymentStatus</text>
+  <text class="mem" x="340" y="542">- transactionRef: String</text>
+  <text class="mem" x="340" y="558">- cardLast4: String</text>
+  <line class="sep" x1="330" y1="568" x2="540" y2="568"/>
+  <text class="mem" x="340" y="584">+ getPaidAt(): LocalDateTime</text>
+
+  <!-- SeatLockManager -->
+  <rect class="clsKey" x="640" y="40" width="250" height="212"/>
+  <text class="stereo" x="765" y="58">&#171;concurrency core&#187;</text>
+  <text class="hdr" x="765" y="75">SeatLockManager</text>
+  <line class="sep" x1="640" y1="84" x2="890" y2="84"/>
+  <text class="mem" x="650" y="100">- holdsByEvent: ConcurrentMap&lt;Long,</text>
+  <text class="mem" x="650" y="116">      ConcurrentMap&lt;Long, SeatHold&gt;&gt;</text>
+  <text class="mem" x="650" y="132">- holderStripes: ReentrantLock[256]</text>
+  <text class="mem" x="650" y="148">- ttl: Duration</text>
+  <line class="sep" x1="640" y1="158" x2="890" y2="158"/>
+  <text class="mem" x="650" y="174">+ acquire(...): HoldOutcome</text>
+  <text class="mem" x="650" y="190">+ release(...) / releaseExact(...)</text>
+  <text class="mem" x="650" y="206">+ extendForCheckout(...)</text>
+  <text class="mem" x="650" y="222">+ activeHoldsForEvent(id)</text>
+  <text class="mem" x="650" y="238">+ sweepExpired(): List&lt;SeatHold&gt;</text>
+
+  <!-- SeatHold -->
+  <rect class="clsKey" x="940" y="40" width="170" height="130"/>
+  <text class="stereo" x="1025" y="58">&#171;record&#187;</text>
+  <text class="hdr" x="1025" y="75">SeatHold</text>
+  <line class="sep" x1="940" y1="84" x2="1110" y2="84"/>
+  <text class="mem" x="950" y="100">+ seatId: long</text>
+  <text class="mem" x="950" y="116">+ holderId: String</text>
+  <text class="mem" x="950" y="132">+ expiresAt: Instant</text>
+  <line class="sep" x1="940" y1="142" x2="1110" y2="142"/>
+  <text class="mem" x="950" y="158">+ isExpired(Instant)</text>
+
+  <!-- ReservationService -->
+  <rect class="clsKey" x="640" y="300" width="250" height="170"/>
+  <text class="stereo" x="765" y="318">&#171;service&#187;</text>
+  <text class="hdr" x="765" y="335">ReservationService</text>
+  <line class="sep" x1="640" y1="344" x2="890" y2="344"/>
+  <text class="mem" x="650" y="360">- lockManager: SeatLockManager</text>
+  <text class="mem" x="650" y="376">- paymentGateway: PaymentGateway</text>
+  <text class="mem" x="650" y="392">- commitService, broadcaster</text>
+  <line class="sep" x1="640" y1="402" x2="890" y2="402"/>
+  <text class="mem" x="650" y="418">+ hold(...): HoldResponse</text>
+  <text class="mem" x="650" y="434">+ checkout(...): String</text>
+  <text class="mem" x="650" y="450">+ abandon(...) / releaseSeat(...)</text>
+  <text class="mem" x="650" y="464">- compensate(...): refund on failure</text>
+
+  <!-- BookingCommitService -->
+  <rect class="cls" x="640" y="510" width="250" height="110"/>
+  <text class="stereo" x="765" y="528">&#171;service, @Transactional&#187;</text>
+  <text class="hdr" x="765" y="545">BookingCommitService</text>
+  <line class="sep" x1="640" y1="554" x2="890" y2="554"/>
+  <text class="mem" x="650" y="570">+ commit(eventId, seatIds,</text>
+  <text class="mem" x="650" y="586">      request, txnRef,</text>
+  <text class="mem" x="650" y="602">      amount): Booking</text>
+
+  <!-- PaymentGateway interface -->
+  <rect class="cls" x="940" y="300" width="170" height="100"/>
+  <text class="stereo" x="1025" y="318">&#171;interface&#187;</text>
+  <text class="hdr" x="1025" y="335">PaymentGateway</text>
+  <line class="sep" x1="940" y1="344" x2="1110" y2="344"/>
+  <text class="mem" x="950" y="360">+ charge(card, cvv,</text>
+  <text class="mem" x="950" y="376">      amount): String</text>
+  <text class="mem" x="950" y="392">+ refund(txnRef, amount)</text>
+
+  <rect class="cls" x="940" y="440" width="170" height="92"/>
+  <text class="hdr" x="1025" y="460">SimulatedPayment</text>
+  <text class="hdr" x="1025" y="476">Gateway</text>
+  <line class="sep" x1="940" y1="484" x2="1110" y2="484"/>
+  <text class="mem" x="950" y="500">+ charge(...): String</text>
+  <text class="mem" x="950" y="514">+ refund(...)</text>
+  <text class="mem" x="950" y="528">- passesLuhn(...)</text>
+
+  <!-- Live updates -->
+  <rect class="cls" x="940" y="580" width="170" height="124"/>
+  <text class="stereo" x="1025" y="598">&#171;component&#187;</text>
+  <text class="hdr" x="1025" y="615">SeatMapBroadcaster</text>
+  <line class="sep" x1="940" y1="624" x2="1110" y2="624"/>
+  <text class="mem" x="950" y="640">- pending: ConcurrentMap</text>
+  <text class="mem" x="950" y="654">      &lt;Long, Set&lt;Long&gt;&gt;</text>
+  <line class="sep" x1="940" y1="662" x2="1110" y2="662"/>
+  <text class="mem" x="950" y="678">+ markChanged(...)</text>
+  <text class="mem" x="950" y="694">+ drainPending() / publish(...)</text>
+
+  <!-- Barcode utility -->
+  <rect class="cls" x="330" y="640" width="210" height="76"/>
+  <text class="stereo" x="435" y="658">&#171;utility&#187;</text>
+  <text class="hdr" x="435" y="675">Code39</text>
+  <line class="sep" x1="330" y1="684" x2="540" y2="684"/>
+  <text class="mem" x="340" y="702">+ encode(text): Barcode</text>
+
+  <!-- Enums -->
+  <rect class="clsEnum" x="30" y="500" width="170" height="92"/>
+  <text class="stereo" x="115" y="518">&#171;enumeration&#187;</text>
+  <text class="hdr" x="115" y="535">SeatStatus</text>
+  <line class="sep" x1="30" y1="544" x2="200" y2="544"/>
+  <text class="mem" x="40" y="560">AVAILABLE</text>
+  <text class="mem" x="40" y="576">HELD  (memory only)</text>
+  <text class="mem" x="40" y="590">BOOKED</text>
+
+  <rect class="clsEnum" x="30" y="620" width="170" height="92"/>
+  <text class="stereo" x="115" y="638">&#171;enumeration&#187;</text>
+  <text class="hdr" x="115" y="655">SeatCategory</text>
+  <line class="sep" x1="30" y1="664" x2="200" y2="664"/>
+  <text class="mem" x="40" y="680">VIP     6000</text>
+  <text class="mem" x="40" y="696">GOLD    3500</text>
+  <text class="mem" x="40" y="710">SILVER  1500</text>
+
+  <!-- Relationships -->
+  <!-- Event 1 -- * Seat -->
+  <path class="rel" d="M 125 190 L 125 250"/>
+  <text class="mult" x="132" y="208">1</text>
+  <text class="mult" x="132" y="242">*</text>
+  <text class="relName" x="138" y="226">has</text>
+
+  <!-- Event 1 -- * Booking -->
+  <path class="rel" d="M 220 110 L 330 110"/>
+  <text class="mult" x="226" y="104">1</text>
+  <text class="mult" x="316" y="104">*</text>
+
+  <!-- Booking 1 -- * Ticket (composition) -->
+  <path class="rel" d="M 435 222 L 435 268" marker-start="url(#diamond)"/>
+  <text class="mult" x="442" y="240">1</text>
+  <text class="mult" x="442" y="262">*</text>
+
+  <!-- Booking 1 -- 1 Payment -->
+  <path class="rel" d="M 540 150 Q 600 300 540 500"/>
+  <text class="mult" x="548" y="160">1</text>
+  <text class="mult" x="548" y="496">1</text>
+
+  <!-- Ticket * -- 1 Seat -->
+  <path class="rel" d="M 330 338 L 230 338"/>
+  <text class="mult" x="316" y="332">1</text>
+  <text class="mult" x="238" y="332">1</text>
+  <text class="relName" x="276" y="356">admits</text>
+
+  <!-- Seat -> SeatStatus -->
+  <path class="rel" d="M 115 450 L 115 500" marker-end="url(#openArrow)"/>
+
+  <!-- Seat -> SeatCategory -->
+  <path class="rel" d="M 205 440 Q 250 560 205 660" marker-end="url(#openArrow)"/>
+
+  <!-- ReservationService -> SeatLockManager -->
+  <path class="rel" d="M 765 300 L 765 252" marker-end="url(#openArrow)"/>
+  <text class="relName" x="775" y="280">uses</text>
+
+  <!-- SeatLockManager -> SeatHold -->
+  <path class="rel" d="M 890 105 L 940 105" marker-end="url(#openArrow)"/>
+  <text class="mult" x="898" y="98">*</text>
+
+  <!-- ReservationService -> PaymentGateway -->
+  <path class="rel" d="M 890 346 L 940 346" marker-end="url(#openArrow)"/>
+
+  <!-- Simulated implements PaymentGateway -->
+  <path class="rel" d="M 1025 440 L 1025 392" marker-end="url(#triangle)" stroke-dasharray="6 4"/>
+
+  <!-- ReservationService -> BookingCommitService -->
+  <path class="rel" d="M 765 470 L 765 510" marker-end="url(#openArrow)"/>
+  <text class="relName" x="775" y="494">delegates</text>
+
+  <!-- BookingCommitService -> Booking -->
+  <path class="rel" d="M 640 540 L 540 540" marker-end="url(#openArrow)"/>
+  <text class="relName" x="590" y="532">creates</text>
+
+  <!-- ReservationService -> SeatMapBroadcaster -->
+  <path class="rel" d="M 878 470 L 958 580" marker-end="url(#openArrow)"/>
+  <text class="relName" x="872" y="548">marks changes</text>
+
+  <!-- Ticket code is printed as a Code 39 barcode -->
+  <path class="rel" d="M 540 360 Q 610 500 522 640" stroke-dasharray="5 4" marker-end="url(#openArrow)"/>
+  <text class="relName" x="590" y="600">barcode</text>
+</svg>
+</body>
+</html>

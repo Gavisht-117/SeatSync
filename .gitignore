@@ -1,0 +1,6 @@
+target/
+data/
+data-backup-*/
+data-old-lineup/
+.claude/
+*.log

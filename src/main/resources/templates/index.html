@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/chrome :: head('Line-up')}"></head>
+<body>
+<header th:replace="~{fragments/chrome :: masthead('lineup')}"></header>
+
+<main class="page">
+    <section class="intro">
+        <h1 class="display">Now<br><span>booking</span></h1>
+        <div>
+            <p class="lede">Pick a show, pick your seats. They are yours for ten minutes while
+                you pay. Walk away and they go straight back on sale.</p>
+            <dl class="tally">
+                <div><dt>Shows</dt><dd th:text="${#lists.size(lineup)}">3</dd></div>
+                <div><dt>Seats left</dt><dd th:text="${#aggregates.sum(lineup.![available()])}">0</dd></div>
+                <div><dt>On hold now</dt><dd th:text="${#aggregates.sum(lineup.![held()])}">0</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <p class="alert alert-ok signed-out" th:if="${param.signedout}">You have been signed out of the back office.</p>
+
+    <nav class="filters" aria-label="Filter by kind of event">
+        <a th:href="@{/}" th:attr="aria-current=${activeType == null} ? 'page' : null">
+            All <span th:text="${#lists.size(lineup)}">0</span></a>
+        <a th:each="t : ${typeCounts}" th:if="${t.value > 0}"
+           th:href="@{/(type=${t.key})}"
+           th:attr="aria-current=${activeType == t.key} ? 'page' : null">
+            <th:block th:text="${t.key.label}">Type</th:block> <span th:text="${t.value}">0</span></a>
+    </nav>
+
+    <ol class="lineup">
+        <li class="show" th:each="e : ${shows}">
+            <div class="show-date" th:attr="aria-label=${#temporals.format(e.startsAt(), 'EEEE d MMMM yyyy')}">
+                <span class="m" th:text="${#temporals.format(e.startsAt(), 'MMM')}">Dec</span>
+                <span class="d" th:text="${#temporals.format(e.startsAt(), 'd')}">14</span>
+                <span class="w" th:text="${#temporals.format(e.startsAt(), 'EEE')}">Mon</span>
+            </div>
+
+            <div>
+                <p class="kicker"><span class="type-tag" th:text="${e.typeLabel()}">Concert</span>
+                    <span th:text="${e.artist()} + ' · ' + ${e.city()}">Artist · City</span></p>
+                <h2 class="show-title display">
+                    <a th:href="@{/events/{id}(id=${e.id()})}" th:text="${e.name()}">Event</a>
+                </h2>
+                <p class="show-where" th:text="${e.venue()} + ' · doors ' + ${#temporals.format(e.startsAt(), 'h:mm a')}">Venue</p>
+                <p class="show-blurb" th:text="${e.description()}">Description</p>
+            </div>
+
+            <div class="show-side">
+                <div class="strip" role="img"
+                     th:attr="aria-label=${e.available()} + ' of ' + ${e.total()} + ' seats free'">
+                    <i th:each="i : ${#numbers.sequence(1, 40)}"
+                       th:classappend="${i <= e.soldTicks()} ? 'sold' : (${i <= e.soldTicks() + e.heldTicks()} ? 'held' : '')"></i>
+                </div>
+                <p class="counts">
+                    <b th:text="${e.total()}">0</b> seats<span class="sep">/</span><b
+                        th:text="${e.available()}">0</b> free<span class="sep">/</span><b
+                        th:text="${e.held()}">0</b> held<span class="sep">/</span><b
+                        th:text="${e.booked()}">0</b> sold
+                </p>
+                <a class="btn" th:href="@{/events/{id}(id=${e.id()})}"
+                   th:text="${e.available() == 0} ? 'Sold out' : 'Choose seats'">Choose seats</a>
+            </div>
+        </li>
+    </ol>
+</main>
+
+<footer th:replace="~{fragments/chrome :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Use Case Diagram</title>
+<style>
+  html, body { margin: 0; background: #fff; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; padding: 18px; }
+  svg { display: block; }
+  text { font-family: "Segoe UI", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<svg width="1080" height="770" viewBox="0 0 1080 770" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#b8331a" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <style>
+    .actor { stroke: #0f172a; stroke-width: 1.8; fill: none; }
+    .actorName { font-size: 13.5px; font-weight: 600; fill: #0f172a; text-anchor: middle; }
+    .boundary { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.6; rx: 12; }
+    .boundaryLabel { font-size: 13px; font-weight: 700; fill: #475569; text-anchor: middle; }
+    .uc { fill: #fff; stroke: #475569; stroke-width: 1.5; }
+    .ucKey { fill: #fdf1ee; stroke: #b8331a; stroke-width: 2; }
+    .ucText { font-size: 12.5px; fill: #0f172a; text-anchor: middle; }
+    .assoc { stroke: #334155; stroke-width: 1.4; fill: none; }
+    .dep { stroke: #b8331a; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; marker-end: url(#open); }
+    .depText { font-size: 11px; fill: #b8331a; font-style: italic; text-anchor: middle; }
+  </style>
+
+  <!-- Customer actor -->
+  <g transform="translate(70,250)">
+    <circle class="actor" cx="0" cy="-34" r="13"/>
+    <line class="actor" x1="0" y1="-21" x2="0" y2="14"/>
+    <line class="actor" x1="-19" y1="-6" x2="19" y2="-6"/>
+    <line class="actor" x1="0" y1="14" x2="-15" y2="41"/>
+    <line class="actor" x1="0" y1="14" x2="15" y2="41"/>
+    <text class="actorName" x="0" y="62">Customer</text>
+  </g>
+
+  <!-- Operations staff actor -->
+  <g transform="translate(70,560)">
+    <circle class="actor" cx="0" cy="-34" r="13"/>
+    <line class="actor" x1="0" y1="-21" x2="0" y2="14"/>
+    <line class="actor" x1="-19" y1="-6" x2="19" y2="-6"/>
+    <line class="actor" x1="0" y1="14" x2="-15" y2="41"/>
+    <line class="actor" x1="0" y1="14" x2="15" y2="41"/>
+    <text class="actorName" x="0" y="62">Operations Staff</text>
+  </g>
+
+  <!-- System actors (right) -->
+  <g transform="translate(1010,300)">
+    <circle class="actor" cx="0" cy="-34" r="13"/>
+    <line class="actor" x1="0" y1="-21" x2="0" y2="14"/>
+    <line class="actor" x1="-19" y1="-6" x2="19" y2="-6"/>
+    <line class="actor" x1="0" y1="14" x2="-15" y2="41"/>
+    <line class="actor" x1="0" y1="14" x2="15" y2="41"/>
+    <text class="actorName" x="0" y="62">Payment</text>
+    <text class="actorName" x="0" y="78">Gateway</text>
+  </g>
+
+  <g transform="translate(1010,670)">
+    <circle class="actor" cx="0" cy="-34" r="13"/>
+    <line class="actor" x1="0" y1="-21" x2="0" y2="14"/>
+    <line class="actor" x1="-19" y1="-6" x2="19" y2="-6"/>
+    <line class="actor" x1="0" y1="14" x2="-15" y2="41"/>
+    <line class="actor" x1="0" y1="14" x2="15" y2="41"/>
+    <text class="actorName" x="0" y="62">Hold Sweeper</text>
+    <text class="actorName" x="0" y="78">(scheduler)</text>
+  </g>
+
+  <!-- System boundary -->
+  <rect class="boundary" x="210" y="40" width="660" height="690"/>
+  <text class="boundaryLabel" x="540" y="68">SeatSync Ticketing Engine</text>
+
+  <!-- Use cases -->
+  <g>
+    <ellipse class="uc" cx="360" cy="120" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="125">Browse events</text>
+
+    <ellipse class="uc" cx="360" cy="196" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="201">View live seat map</text>
+
+    <ellipse class="ucKey" cx="360" cy="276" rx="118" ry="32"/>
+    <text class="ucText" x="360" y="272">Hold seats</text>
+    <text class="ucText" x="360" y="289" font-size="10.5" fill="#b8331a">(all-or-nothing, 10 min)</text>
+
+    <ellipse class="uc" cx="360" cy="356" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="361">Release held seats</text>
+
+    <ellipse class="ucKey" cx="360" cy="436" rx="118" ry="32"/>
+    <text class="ucText" x="360" y="432">Pay and confirm</text>
+    <text class="ucText" x="360" y="449" font-size="10.5" fill="#b8331a">booking</text>
+
+    <ellipse class="uc" cx="360" cy="516" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="521">View booking ticket</text>
+
+    <ellipse class="uc" cx="360" cy="596" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="601">Monitor operations</text>
+
+    <!-- Included / extending use cases -->
+    <ellipse class="uc" cx="700" cy="276" rx="130" ry="30"/>
+    <text class="ucText" x="700" y="281">Detect seat conflict</text>
+
+    <ellipse class="uc" cx="700" cy="356" rx="130" ry="30"/>
+    <text class="ucText" x="700" y="361">Push live seat update</text>
+
+    <ellipse class="uc" cx="700" cy="436" rx="130" ry="30"/>
+    <text class="ucText" x="700" y="441">Authorise card payment</text>
+
+    <ellipse class="uc" cx="700" cy="516" rx="130" ry="30"/>
+    <text class="ucText" x="700" y="513">Commit booking</text>
+    <text class="ucText" x="700" y="530" font-size="10.5">(re-verify seats)</text>
+
+    <ellipse class="ucKey" cx="700" cy="596" rx="130" ry="32"/>
+    <text class="ucText" x="700" y="592">Refund payment</text>
+    <text class="ucText" x="700" y="609" font-size="10.5" fill="#b8331a">(compensation)</text>
+
+    <ellipse class="uc" cx="700" cy="676" rx="130" ry="30"/>
+    <text class="ucText" x="700" y="681">Expire abandoned holds</text>
+
+    <ellipse class="uc" cx="360" cy="676" rx="118" ry="30"/>
+    <text class="ucText" x="360" y="681">Sign in as staff</text>
+  </g>
+
+  <!-- Associations: Customer -->
+  <path class="assoc" d="M 92 222 L 244 128"/>
+  <path class="assoc" d="M 92 240 L 244 198"/>
+  <path class="assoc" d="M 92 258 L 244 272"/>
+  <path class="assoc" d="M 92 268 L 244 350"/>
+  <path class="assoc" d="M 92 278 L 244 430"/>
+  <path class="assoc" d="M 92 288 L 244 510"/>
+
+  <!-- Operations staff -->
+  <path class="assoc" d="M 92 570 L 244 594"/>
+
+  <!-- Gateway + sweeper -->
+  <path class="assoc" d="M 830 436 L 988 310"/>
+  <path class="assoc" d="M 830 590 L 988 320"/>
+  <path class="assoc" d="M 830 676 L 988 676"/>
+
+  <!-- staff must sign in before they can monitor -->
+  <path class="dep" d="M 360 626 L 360 644"/>
+  <text class="depText" x="410" y="640">&#171;include&#187;</text>
+
+  <!-- a refund happens only when the commit fails after the charge -->
+  <path class="dep" d="M 700 564 L 700 548"/>
+  <text class="depText" x="760" y="560">&#171;extend&#187;</text>
+
+  <!-- include / extend -->
+  <path class="dep" d="M 478 276 L 570 276"/>
+  <text class="depText" x="524" y="266">&#171;include&#187;</text>
+
+  <path class="dep" d="M 478 290 L 570 346"/>
+  <text class="depText" x="520" y="330">&#171;include&#187;</text>
+
+  <path class="dep" d="M 478 436 L 570 436"/>
+  <text class="depText" x="524" y="426">&#171;include&#187;</text>
+
+  <path class="dep" d="M 478 450 L 570 506"/>
+  <text class="depText" x="520" y="490">&#171;include&#187;</text>
+
+  <!-- the scheduled sweep is an automatic variant of releasing held seats -->
+  <path class="dep" d="M 576 664 L 480 372"/>
+  <text class="depText" x="526" y="470">&#171;extend&#187;</text>
+</svg>
+</body>
+</html>
